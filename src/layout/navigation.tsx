@@ -1,6 +1,7 @@
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import { BoxIcon, CartIcon, GridIcon, LockIcon } from '../components/icons'
 import { ROLES } from '../features/auth/roles'
+import { ProductsPage } from '../features/products/ProductsPage'
 
 export interface NavItem {
   path: string
@@ -10,6 +11,8 @@ export interface NavItem {
   roles?: readonly string[]
   /** Texto de la pantalla provisional hasta que exista la real. */
   description: string
+  /** Pantalla real; si falta se muestra la provisional. */
+  element?: ReactNode
 }
 
 /**
@@ -19,7 +22,13 @@ export interface NavItem {
  */
 export const NAV_ITEMS: readonly NavItem[] = [
   { path: '/venta', label: 'Venta', icon: CartIcon, description: 'Registro de ventas y cobro.' },
-  { path: '/productos', label: 'Productos', icon: BoxIcon, description: 'Catálogo de productos.' },
+  {
+    path: '/productos',
+    label: 'Productos',
+    icon: BoxIcon,
+    description: 'Catálogo de productos.',
+    element: <ProductsPage />,
+  },
   {
     path: '/inventario',
     label: 'Inventario',

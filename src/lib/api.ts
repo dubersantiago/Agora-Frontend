@@ -10,7 +10,7 @@ interface ProblemBody {
 
 export class ApiError extends Error {
   readonly status: number
-  /** Errores por campo (400 de validación), con la clave en minúscula. */
+  /** Errores por campo (400 de validación), con la clave en camelCase (p. ej. `categoryId`). */
   readonly fieldErrors: Record<string, string[]>
 
   constructor(status: number, message: string, fieldErrors: Record<string, string[]> = {}) {
@@ -51,7 +51,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   if (!response.ok) {
     const problem: ProblemBody = await response.json().catch(() => ({}))
     const fieldErrors = Object.fromEntries(
-      Object.entries(problem.errors ?? {}).map(([key, messages]) => [key.toLowerCase(), messages]),
+      Object.entries(problem.errors ?? {}).map(([key, messages]) => [key.charAt(0).toLowerCase() + key.slice(1), messages]),
     )
     throw new ApiError(
       response.status,
@@ -59,6 +59,9 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
       fieldErrors,
     )
   }
+
+  // 204 No Content (p. ej. DELETE): no hay cuerpo que leer.
+  if (response.status === 204) return undefined as T
 
   return (await response.json()) as T
 }

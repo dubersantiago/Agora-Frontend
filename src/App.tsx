@@ -25,13 +25,13 @@ function Root() {
     <Routes>
       <Route element={<AppLayout />}>
         <Route index element={<Navigate to="/venta" replace />} />
-        {NAV_ITEMS.map(({ path, label, description, roles }) => (
+        {NAV_ITEMS.map(({ path, label, description, roles, element }) => (
           <Route
             key={path}
             path={path}
             element={
               <RequireRole roles={roles}>
-                <PlaceholderPage title={label} description={description} />
+                {element ?? <PlaceholderPage title={label} description={description} />}
               </RequireRole>
             }
           />
