@@ -10,6 +10,12 @@ COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 
 COPY . .
+
+# URL pública de la API. Vite la incrusta en el JS durante el build, así que debe
+# pasarse como build arg (cambiarla requiere reconstruir la imagen).
+ARG VITE_API_URL
+ENV VITE_API_URL=$VITE_API_URL
+
 RUN pnpm build
 
 # ---------- Etapa 2: servir con nginx ----------
