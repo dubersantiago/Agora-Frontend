@@ -8,4 +8,13 @@ export default defineConfig({
     react(),
     tailwindcss()
   ],
+  server: {
+    // La API no habilita CORS: en desarrollo se consume vía proxy mismo-origen.
+    proxy: {
+      '/api': {
+        target: process.env.VITE_API_PROXY_TARGET ?? 'http://localhost:5050',
+        changeOrigin: true,
+      },
+    },
+  },
 })
