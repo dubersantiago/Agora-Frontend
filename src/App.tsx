@@ -1,9 +1,14 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AuthProvider } from './features/auth/AuthProvider'
 import { LoginPage } from './features/auth/LoginPage'
 import { useAuth } from './features/auth/useAuth'
+import { AppLayout } from './layout/AppLayout'
+import { NAV_ITEMS } from './layout/navigation'
+import { PlaceholderPage } from './layout/PlaceholderPage'
+import { RequireRole } from './layout/RequireRole'
 
 function Root() {
-  const { status, user, signOut } = useAuth()
+  const { status } = useAuth()
 
   if (status === 'loading') {
     return (
@@ -13,28 +18,36 @@ function Root() {
     )
   }
 
+  // Sin sesión se muestra el login en cualquier URL; al entrar se conserva la ruta pedida.
   if (status === 'unauthenticated') return <LoginPage />
 
-  // Marcador temporal: aquí irá la pantalla de Venta.
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4">
-      <h1 className="m-0 text-2xl font-bold">Sesión iniciada</h1>
-      <p className="m-0 text-muted">{user?.email}</p>
-      <button
-        type="button"
-        onClick={signOut}
-        className="h-11 cursor-pointer rounded-lg border border-line bg-white px-5 font-semibold hover:bg-surface"
-      >
-        Cerrar sesión
-      </button>
-    </main>
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route index element={<Navigate to="/venta" replace />} />
+        {NAV_ITEMS.map(({ path, label, description, roles }) => (
+          <Route
+            key={path}
+            path={path}
+            element={
+              <RequireRole roles={roles}>
+                <PlaceholderPage title={label} description={description} />
+              </RequireRole>
+            }
+          />
+        ))}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
   )
 }
 
 export default function App() {
   return (
-    <AuthProvider>
-      <Root />
-    </AuthProvider>
+    <BrowserRouter>
+      <AuthProvider>
+        <Root />
+      </AuthProvider>
+    </BrowserRouter>
   )
 }

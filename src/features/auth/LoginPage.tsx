@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react'
+import { LogoMark } from '../../components/icons'
 import { ApiError } from '../../lib/api'
 import { useAuth } from './useAuth'
 
@@ -13,16 +14,6 @@ const iconProps = {
   strokeLinecap: 'round',
   strokeLinejoin: 'round',
 } as const
-
-function LogoMark({ size = 26 }: { size?: number }) {
-  return (
-    <svg {...iconProps} width={size} height={size}>
-      <path d="M3 9 12 4l9 5" />
-      <path d="M5 10v8M10 10v8M14 10v8M19 10v8" />
-      <path d="M3 20h18" />
-    </svg>
-  )
-}
 
 interface FieldProps {
   label: string

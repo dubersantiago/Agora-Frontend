@@ -14,6 +14,8 @@ export interface LoginResponse {
 export interface CurrentUser {
   id: string
   email: string
+  /** Nombres de rol (p. ej. "Admin"); vacío si el usuario no tiene ninguno. */
+  roles: string[]
 }
 
 export const login = (credentials: LoginRequest, signal?: AbortSignal) =>
